@@ -1,0 +1,6 @@
+<form method="post" action="{{ path('admin_evenement_crud_delete', {'id': evenement.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet événement ?');" style="display:inline-block;">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ evenement.id) }}">
+    <button class="btn btn-outline-danger btn-sm">
+        <i class="fa fa-trash me-2"></i>Supprimer
+    </button>
+</form>

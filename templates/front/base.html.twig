@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SchoolPrepar{% endblock %}</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link href="{{ asset('assets/front/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/front/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/front/vendor/aos/aos.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/front/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/front/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+
+    <link href="{{ asset('assets/front/css/main.css') }}" rel="stylesheet">
+    
+    {% block stylesheets %}{% endblock %}
+</head>
+
+<body class="index-page">
+
+    {# Inclusion de la barre de navigation (Partials) #}
+    {% include 'front/partials/nav.html.twig' %}
+
+    <main class="main">
+        {# Ce bloc sera remplacé par le contenu de home.html.twig, filiere.html.twig, etc. #}
+        {% block body %}{% endblock %}
+    </main>
+
+    {# Inclusion du pied de page (Partials) #}
+    {% include 'front/partials/footer.html.twig' %}
+
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <script src="{{ asset('assets/front/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/front/vendor/aos/aos.js') }}"></script>
+    <script src="{{ asset('assets/front/vendor/glightbox/js/glightbox.min.js') }}"></script>
+    <script src="{{ asset('assets/front/vendor/purecounter/purecounter_vanilla.js') }}"></script>
+    <script src="{{ asset('assets/front/vendor/swiper/swiper-bundle.min.js') }}"></script>
+    
+    <script src="{{ asset('assets/front/js/main.js') }}"></script>
+
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

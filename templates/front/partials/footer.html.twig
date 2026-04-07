@@ -1,0 +1,73 @@
+<footer id="footer" class="footer position-relative light-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="{{ path('app_home') }}" class="logo d-flex align-items-center">
+            <span class="sitename">SchoolPrepar</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Quartier Agoe-Sogbossito</p>
+            <p>Lomé, Togo</p>
+          <div class="footer-contact pt-3">
+    
+    {# Lien pour le téléphone #}
+    <p class="mt-3">
+        <strong>📞 Téléphone:</strong> 
+        <a href="tel:+22890443504" class="text-dark decoration-none">
+            <span>+22890443504</span>
+        </a>
+    </p>
+    
+    {# Lien pour l'email #}
+    <p>
+        <strong>✉️ Email:</strong> 
+        <a href="mailto:awessogeorges01@gmail.com" class="text-dark decoration-none">
+            <span>awessogeorges01@gmail.com</span>
+        </a>
+    </p>
+</div>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liens Utiles</h4>
+          <ul>
+            <li><a href="{{ path('app_home') }}">Accueil</a></li>
+            {# Ajout des liens vers tes services principaux #}
+            <li><a href="{{ path('app_filiere_index') }}">Nos Filières</a></li>
+            <li><a href="{{ path('app_etablissement_index') }}">Établissements</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="#">Confidentialité</a></li>
+            <li><a href="#">Mentions légales</a></li>
+            {# Un petit lien vers l'admin peut aussi être utile ici #}
+            <li><a href="{{ path('admin_dashboard') }}">Administration</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Restez informé des nouvelles filières et établissements disponibles au Togo.</p>
+          <form action="#" method="post" class="php-email-form">
+            <div class="newsletter-form">
+                <input type="email" name="email" placeholder="Votre email">
+                <input type="submit" value="S'abonner">
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">SchoolPrepar</strong> <span>Tous droits réservés</span></p>
+      <div class="credits">
+        Conçu par <a href="#">AWESSO Essodon Georges</a>
+      </div>
+    </div>
+</footer>

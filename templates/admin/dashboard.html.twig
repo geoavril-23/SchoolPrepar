@@ -1,0 +1,104 @@
+{# templates/admin/dashboard.html.twig #}
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Dashboard - SchoolPrepar{% endblock %}
+
+{% block body %}
+    <div class="row g-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                <i class="fa fa-graduation-cap fa-3x text-primary"></i>
+                <div class="ms-3">
+                    <p class="mb-2">Étudiants</p>
+                    <h6 class="mb-0">1,234</h6>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                <i class="fa fa-university fa-3x text-primary"></i>
+                <div class="ms-3">
+                    <p class="mb-2">Établissements</p>
+                    <h6 class="mb-0">45</h6>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                <i class="fa fa-book fa-3x text-primary"></i>
+                <div class="ms-3">
+                    <p class="mb-2">Filières</p>
+                    <h6 class="mb-0">120</h6>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                <i class="fa fa-users fa-3x text-primary"></i>
+                <div class="ms-3">
+                    <p class="mb-2">Admissions</p>
+                    <h6 class="mb-0">89%</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4 mt-1">
+        <div class="col-sm-12 col-xl-6">
+            <div class="bg-light text-center rounded p-4">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h6 class="mb-0">Inscriptions par mois</h6>
+                    <a href="">Tout voir</a>
+                </div>
+                <canvas id="worldwide-sales"></canvas>
+            </div>
+        </div>
+        <div class="col-sm-12 col-xl-6">
+            <div class="bg-light text-center rounded p-4">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h6 class="mb-0">Répartition par Filières</h6>
+                    <a href="">Détails</a>
+                </div>
+                <canvas id="salse-revenue"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="bg-light text-center rounded p-4 mt-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h6 class="mb-0">Dernières Inscriptions</h6>
+            <a href="">Tout voir</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table text-start align-middle table-bordered table-hover mb-0">
+                <thead>
+                    <tr class="text-dark">
+                        <th scope="col">Date</th>
+                        <th scope="col">Candidat</th>
+                        <th scope="col">Filière choisie</th>
+                        <th scope="col">Établissement</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01 Jan 2026</td>
+                        <td>Georges AWESSO</td>
+                        <td>Génie Logiciel</td>
+                        <td>IPNet Institute</td>
+                        <td>Validé</td>
+                        <td><a class="btn btn-sm btn-primary" href="">Détails</a></td>
+                    </tr>
+                    {# Tu pourras faire une boucle for ici plus tard #}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endblock %}
+
+{% block javascripts %}
+    {# Ce script est nécessaire pour que les graphiques Dashmin s'affichent #}
+    <script>
+        // Si tu as bien lié main.js dans base.html.twig, 
+        // les graphiques s'initialiseront automatiquement s'ils trouvent les ID des canvas.
+    </script>
+{% endblock %}

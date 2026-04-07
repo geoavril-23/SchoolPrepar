@@ -1,0 +1,68 @@
+{# templates/admin/filiere/index.html.twig #}
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Gestion des Filières - SchoolPrepar{% endblock %}
+
+{% block body %}
+    <div class="container-fluid pt-4 px-4">
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="bg-light rounded h-100 p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h6 class="mb-0">Liste des Filières disponibles</h6>
+                        <a href="#" class="btn btn-primary"><i class="fa fa-plus me-2"></i>Ajouter une filière</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Nom de la Filière</th>
+                                    <th scope="col">Code / Abréviation</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {# Simulation de données - À remplacer par une boucle for plus tard #}
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Génie Logiciel</td>
+                                    <td>GL</td>
+                                    <td>Conception et développement d'applications...</td>
+                                    <td>
+                                        <a class="btn btn-sm btn-info text-white" href=""><i class="fa fa-eye"></i></a>
+                                        <a class="btn btn-sm btn-warning text-white" href=""><i class="fa fa-edit"></i></a>
+                                        <a class="btn btn-sm btn-danger" href=""><i class="fa fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Réseaux et Systèmes</td>
+                                    <td>RIT</td>
+                                    <td>Administration réseau, serveurs et sécurité...</td>
+                                    <td>
+                                        <a class="btn btn-sm btn-info text-white" href=""><i class="fa fa-eye"></i></a>
+                                        <a class="btn btn-sm btn-warning text-white" href=""><i class="fa fa-edit"></i></a>
+                                        <a class="btn btn-sm btn-danger" href=""><i class="fa fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>Intelligence Artificielle</td>
+                                    <td>IA</td>
+                                    <td>Machine learning et analyse de données...</td>
+                                    <td>
+                                        <a class="btn btn-sm btn-info text-white" href=""><i class="fa fa-eye"></i></a>
+                                        <a class="btn btn-sm btn-warning text-white" href=""><i class="fa fa-edit"></i></a>
+                                        <a class="btn btn-sm btn-danger" href=""><i class="fa fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

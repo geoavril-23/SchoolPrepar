@@ -1,0 +1,81 @@
+{% extends 'front/base.html.twig' %}
+
+{% block title %}Accueil - SchoolPrepar{% endblock %}
+
+{% block body %}
+    <section id="hero" class="hero section dark-background">
+        {# Correction : Ajout de 'front' dans le chemin de l'image #}
+        <img src="{{ asset('assets/front/img/hero-bg.jpg') }}" alt="Background SchoolPrepar" data-aos="fade-in">
+        
+        <div class="container">
+            <h2 data-aos="fade-up" data-aos-delay="100">Bienvenue sur SchoolPrepar</h2>
+            <p data-aos="fade-up" data-aos-delay="200">Plateforme d'orientation scolaire pour vous aider à choisir votre avenir.</p>
+            <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+                <a href="{{ path('app_filiere_index') }}" class="btn-get-started me-3">Voir les filières</a>
+                <a href="{{ path('app_etablissement_index') }}" class="btn-get-started">Voir les établissements</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us" class="section why-us">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2>Pourquoi SchoolPrepar ?</h2>
+            </div>
+
+            <div class="row gy-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="why-box text-center">
+                        <i class="bi bi-mortarboard fs-1"></i>
+                        <h3>Filières</h3>
+                        <p>Découvrez toutes les filières disponibles et choisissez celle qui vous convient.</p>
+                        <div class="text-center">
+                            <a href="{{ path('app_filiere_index') }}" class="more-btn"><span>Voir les filières</span> <i class="bi bi-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="why-box text-center">
+                        <i class="bi bi-building fs-1"></i>
+                        <h3>Établissements</h3>
+                        <p>Explorez les meilleurs établissements scolaires et universitaires de la place.</p>
+                        <div class="text-center">
+                            <a href="{{ path('app_etablissement_index') }}" class="more-btn"><span>Voir les établissements</span> <i class="bi bi-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="why-box text-center">
+                        <i class="bi bi-compass fs-1"></i>
+                        <h3>Orientation</h3>
+                        <p>Obtenez des conseils personnalisés pour votre orientation scolaire.</p>
+                        <div class="text-center">
+                            <a href="#" class="more-btn"><span>En savoir plus</span> <i class="bi bi-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="counts" class="section counts light-background">
+        <div class="container" data-aos="fade-up">
+            <div class="row gy-4">
+                <div class="col-lg-6 col-md-6">
+                    <div class="stats-item text-center w-100 h-100">
+                        <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>Filières disponibles</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="stats-item text-center w-100 h-100">
+                        <span data-purecounter-start="0" data-purecounter-end="8" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>Établissements partenaires</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

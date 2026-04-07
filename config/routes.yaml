@@ -1,5 +1,109 @@
-controllers:
-    resource:
-        path: ../src/Controller/
-        namespace: App\Controller
-    type: attribute
+# --- FRONT OFFICE ---
+
+# Page d'accueil
+app_home:
+    path: /
+    controller: App\Controller\HomeController::index
+
+
+# Liste des filières
+app_filiere_index:
+    path: /filieres
+    controller: App\Controller\FiliereController::index
+
+# Détails d'une filière
+app_filiere_show:
+    path: /filieres/{id}
+    controller: App\Controller\FiliereController::show
+    methods: [GET]
+
+# Liste des établissements
+app_etablissement_index:
+    path: /etablissements
+    controller: App\Controller\EtablissementController::index
+
+
+# --- BACK OFFICE (Administration) ---
+
+# Tableau de bord Admin
+# --- BACK OFFICE (Administration) ---
+
+# Tableau de bord Admin
+admin_dashboard:
+    path: /admin
+    controller: App\Controller\AdminDashboardController::index  # Ajoute "Admin" ici
+
+# Gestion des filières (Admin)
+admin_filiere_index:
+    path: /admin/filieres
+    controller: App\Controller\AdminFiliereController::index
+
+# Gestion des établissements (Admin)
+admin_etablissement_index:
+    path: /admin/etablissements
+    controller: App\Controller\AdminEtablissementController::index
+# Gestion des etablissements avec crud
+admin_etablissement_crud_index:
+    path: /admin/etablissement/crud
+    controller: App\Controller\AdminEtablissementCrudController::index
+
+admin_etablissement_crud_new:
+    path: /admin/etablissement/crud/new
+    controller: App\Controller\AdminEtablissementCrudController::new
+
+admin_etablissement_crud_show:
+    path: /admin/etablissement/crud/{id}
+    controller: App\Controller\AdminEtablissementCrudController::show
+
+admin_etablissement_crud_edit:
+    path: /admin/etablissement/crud/{id}/edit
+    controller: App\Controller\AdminEtablissementCrudController::edit
+
+admin_etablissement_crud_delete:
+    path: /admin/etablissement/crud/{id}/delete
+    controller: App\Controller\AdminEtablissementCrudController::delete
+    methods: [POST]
+
+# Gestion des filieres avec crud
+admin_filiere_crud_index:
+    path: /admin/filiere/crud
+    controller: App\Controller\AdminFiliereCrudController::index
+
+admin_filiere_crud_new:
+    path: /admin/filiere/crud/new
+    controller: App\Controller\AdminFiliereCrudController::new
+
+admin_filiere_crud_show:
+    path: /admin/filiere/crud/{id}
+    controller: App\Controller\AdminFiliereCrudController::show
+
+admin_filiere_crud_edit:
+    path: /admin/filiere/crud/{id}/edit
+    controller: App\Controller\AdminFiliereCrudController::edit
+
+admin_filiere_crud_delete:
+    path: /admin/filiere/crud/{id}/delete
+    controller: App\Controller\AdminFiliereCrudController::delete
+    methods: [POST]
+
+# Gestion des evenements avec crud
+admin_evenement_crud_index:
+    path: /admin/evenement/crud
+    controller: App\Controller\AdminEvenementCrudController::index
+
+admin_evenement_crud_new:
+    path: /admin/evenement/crud/new
+    controller: App\Controller\AdminEvenementCrudController::new
+
+admin_evenement_crud_show:
+    path: /admin/evenement/crud/{id}
+    controller: App\Controller\AdminEvenementCrudController::show
+
+admin_evenement_crud_edit:
+    path: /admin/evenement/crud/{id}/edit
+    controller: App\Controller\AdminEvenementCrudController::edit
+
+admin_evenement_crud_delete:
+    path: /admin/evenement/crud/{id}/delete
+    controller: App\Controller\AdminEvenementCrudController::delete
+    methods: [POST]

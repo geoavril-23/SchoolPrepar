@@ -1,0 +1,49 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Liste des Événements - SchoolPrepar{% endblock %}
+
+{% block body %}
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-light text-center rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h6 class="mb-0 text-primary"><i class="fa fa-calendar-alt me-2"></i>Liste des Événements</h6>
+            <a href="{{ path('admin_evenement_crud_new') }}" class="btn btn-primary">
+                <i class="fa fa-plus me-2"></i>Ajouter un événement
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table text-start align-middle table-bordered table-hover mb-0">
+                <thead>
+                    <tr class="text-dark">
+                        <th scope="col">ID</th>
+                        <th scope="col">Titre</th>
+                        <th scope="col">Date de l'événement</th>
+                        <th scope="col" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for evenement in evenements %}
+                    <tr>
+                        <td>{{ evenement.id }}</td>
+                        <td class="fw-bold">{{ evenement.titre }}</td>
+                        <td>{{ evenement.dateEvenement ? evenement.dateEvenement|date('d/m/Y H:i') : '' }}</td>
+                        <td class="text-center">
+                            <a class="btn btn-sm btn-info text-white" href="{{ path('admin_evenement_crud_show', {'id': evenement.id}) }}">
+                                <i class="fa fa-eye"></i>
+                            </a>
+                            <a class="btn btn-sm btn-warning text-white" href="{{ path('admin_evenement_crud_edit', {'id': evenement.id}) }}">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">Aucun événement trouvé</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

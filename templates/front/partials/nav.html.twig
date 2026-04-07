@@ -1,0 +1,30 @@
+<header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+      
+      <a href="{{ path('app_home') }}" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename">SchoolPrepar</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          {# Accueil #}
+          <li><a href="{{ path('app_home') }}" class="{{ app.request.get('_route') == 'app_home' ? 'active' : '' }}">Accueil</a></li>
+          
+    
+          
+          {# Filières (Ajout de la classe active dynamique) #}
+          <li><a href="{{ path('app_filiere_index') }}" class="{{ app.request.get('_route') == 'app_filiere_index' ? 'active' : '' }}">Filières</a></li>
+          
+          {# Établissements (Ajout de la classe active dynamique) #}
+          <li><a href="{{ path('app_etablissement_index') }}" class="{{ app.request.get('_route') == 'app_etablissement_index' ? 'active' : '' }}">Établissements</a></li>
+          
+          {# Lien vers l'Admin (Important pour le TP de M. EDOU Dodji) #}
+          <li><a href="{{ path('admin_dashboard') }}" class="text-danger">Admin</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="{{ path('app_filiere_index') }}">Commencer</a>
+
+    </div>
+</header>

@@ -1,0 +1,60 @@
+{# templates/admin/etablissement/index.html.twig #}
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Gestion des Établissements - SchoolPrepar{% endblock %}
+
+{% block body %}
+    <div class="container-fluid pt-4 px-4">
+        <div class="bg-light text-center rounded p-4">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <h6 class="mb-0">Tous les Établissements Partenaires</h6>
+                <a href="#" class="btn btn-primary"><i class="fa fa-plus me-2"></i>Ajouter une École</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table text-start align-middle table-bordered table-hover mb-0">
+                    <thead>
+                        <tr class="text-dark">
+                            <th scope="col">Logo</th>
+                            <th scope="col">Nom de l'Établissement</th>
+                            <th scope="col">Ville / Quartier</th>
+                            <th scope="col">Contact</th>
+                            <th scope="col">Filières liées</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {# Exemple statique avant ta boucle for #}
+                        <tr>
+                            <td><img class="rounded-circle" src="{{ asset('assets/admin/img/school-default.jpg') }}" alt="" style="width: 40px; height: 40px;"></td>
+                            <td>IPNet Institute of Technology</td>
+                            <td>Lomé, Tokoin Gbadago</td>
+                            <td>+228 90 00 00 00</td>
+                            <td><span class="badge bg-primary">12 Filières</span></td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a class="btn btn-sm btn-info text-white" href=""><i class="fa fa-eye"></i></a>
+                                    <a class="btn btn-sm btn-warning text-white" href=""><i class="fa fa-edit"></i></a>
+                                    <a class="btn btn-sm btn-danger" href=""><i class="fa fa-trash"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><img class="rounded-circle" src="{{ asset('assets/admin/img/school-default.jpg') }}" alt="" style="width: 40px; height: 40px;"></td>
+                            <td>Université de Lomé</td>
+                            <td>Lomé, Adidogomé</td>
+                            <td>+228 22 21 35 24</td>
+                            <td><span class="badge bg-primary">45 Filières</span></td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a class="btn btn-sm btn-info text-white" href=""><i class="fa fa-eye"></i></a>
+                                    <a class="btn btn-sm btn-warning text-white" href=""><i class="fa fa-edit"></i></a>
+                                    <a class="btn btn-sm btn-danger" href=""><i class="fa fa-trash"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

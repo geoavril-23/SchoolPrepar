@@ -1,0 +1,22 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouvel Événement - SchoolPrepar{% endblock %}
+
+{% block body %}
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-sm-12 col-xl-8">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h6 class="mb-0 text-primary"><i class="fa fa-calendar-plus me-2"></i>Ajouter un Événement</h6>
+                    <a href="{{ path('admin_evenement_crud_index') }}" class="btn btn-outline-primary">
+                        <i class="fa fa-list me-2"></i>Retour à la liste
+                    </a>
+                </div>
+                
+                {{ include('admin_evenement_crud/_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'front/base.html.twig' %}
+
+{# Le titre de la page prend le nom de la filière dynamiquement #}
+{% block title %}Détail - {{ filiere.nom }} - SchoolPrepar{% endblock %}
+
+{% block body %}
+    <div class="page-title" data-aos="fade">
+        <div class="heading">
+            <div class="container">
+                <div class="row d-flex justify-content-center text-center">
+                    <div class="col-lg-8">
+                        {# Affichage dynamique du nom de la filière #}
+                        <h1>{{ filiere.nom }}</h1>
+                        <p class="mb-0">Informations complètes sur le programme et les débouchés.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="course-details" class="course-details section">
+        <div class="container" data-aos="fade-up">
+            <div class="row">
+                <div class="col-lg-8">
+                    {# Plus tard, tu pourras remplacer cette image par celle enregistrée en BDD : asset('uploads/images/' ~ filiere.image) #}
+                    <img src="{{ asset('assets/front/img/course-details.jpg') }}" class="img-fluid" alt="{{ filiere.nom }}">
+                    
+                    <h3>Présentation de la filière</h3>
+                    <p>
+                        {# Affichage dynamique de la description #}
+                        {{ filiere.description }}
+                    </p>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="course-info d-flex justify-content-between align-items-center">
+                        <h5>Niveau</h5>
+                        {# Remplacer "Licence" par la variable. Si tu as un champ niveau en BDD : #}
+                        <p>{{ filiere.niveau | default('Licence') }}</p>
+                    </div>
+                    
+                    <div class="course-info d-flex justify-content-between align-items-center">
+                        <h5>Durée</h5>
+                        <p>{{ filiere.duree | default('6 Semestres') }}</p>
+                    </div>
+                    
+                    <div class="course-info d-flex justify-content-between align-items-center">
+                        <h5>Débouchés</h5>
+                        <p>{{ filiere.debouches | default('Développeur, Analyste, etc.') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
