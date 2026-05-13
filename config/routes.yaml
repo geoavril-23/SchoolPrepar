@@ -107,3 +107,44 @@ admin_evenement_crud_delete:
     path: /admin/evenement/crud/{id}/delete
     controller: App\Controller\AdminEvenementCrudController::delete
     methods: [POST]
+
+# --- AUTHENTICATION & SECURITY ---
+
+app_login:
+    path: /login
+    controller: App\Controller\SecurityController::login
+
+app_logout:
+    path: /logout
+    controller: App\Controller\SecurityController::logout
+
+app_register:
+    path: /register
+    controller: App\Controller\RegistrationController::register
+
+# --- ESPACE CONSEILLER ---
+
+conseiller_dashboard:
+    path: /conseiller
+    controller: App\Controller\ConseillerDashboardController::index
+# --- GESTION UTILISATEURS (Admin) ---
+
+admin_utilisateur_index:
+    path: /admin/utilisateur
+    controller: App\Controller\AdminUtilisateurController::index
+
+admin_utilisateur_edit_role:
+    path: /admin/utilisateur/{id}/edit-role
+    controller: App\Controller\AdminUtilisateurController::editRole
+    methods: [POST]
+
+admin_utilisateur_delete:
+    path: /admin/utilisateur/{id}/delete
+    controller: App\Controller\AdminUtilisateurController::delete
+    methods: [POST]
+
+# --- ESPACE UTILISATEUR ---
+
+user_dashboard:
+    path: /mon-espace
+    controller: App\Controller\UserDashboardController::index

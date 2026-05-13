@@ -1,0 +1,39 @@
+{% extends 'front/base.html.twig' %}
+
+{% block title %}Espace Conseiller - SchoolPrepar{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="jumbotron p-5 bg-light border rounded-3">
+                <h1 class="display-4">Bienvenue dans votre Espace Conseiller</h1>
+                <p class="lead">C'est ici que vous pouvez gérer l'orientation des élèves et les quiz.</p>
+                <hr class="my-4">
+                <p>En tant que conseiller, vous avez accès à des outils spécifiques pour accompagner les futurs étudiants.</p>
+                <a class="btn btn-primary btn-lg" href="#" role="button">Gérer les Quiz</a>
+                <a class="btn btn-secondary btn-lg" href="#" role="button">Voir les messages</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card bg-info text-white shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Élèves conseillés</h5>
+                    <p class="card-text">Vous avez accompagné 12 élèves cette semaine.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Quiz complétés</h5>
+                    <p class="card-text">8 quiz d'orientation ont été passés aujourd'hui.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

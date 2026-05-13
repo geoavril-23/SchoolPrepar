@@ -1,0 +1,52 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Gestion des Utilisateurs - SchoolPrepar{% endblock %}
+
+{% block body %}
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-light text-center rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h6 class="mb-0">Liste des Utilisateurs</h6>
+        </div>
+        <div class="table-responsive">
+            <table class="table text-start align-middle table-bordered table-hover mb-0">
+                <thead>
+                    <tr class="text-dark">
+                        <th scope="col">ID</th>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Prénom</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Rôles</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for utilisateur in utilisateurs %}
+                    <tr>
+                        <td>{{ utilisateur.id }}</td>
+                        <td>{{ utilisateur.nom }}</td>
+                        <td>{{ utilisateur.prenom }}</td>
+                        <td>{{ utilisateur.email }}</td>
+                        <td>
+                            <form action="{{ path('admin_utilisateur_edit_role', {'id': utilisateur.id}) }}" method="post" class="d-flex align-items-center">
+                                <select name="role" class="form-select form-select-sm me-2" onchange="this.form.submit()">
+                                    <option value="ROLE_USER" {% if 'ROLE_USER' in utilisateur.roles %}selected{% endif %}>Utilisateur</option>
+                                    <option value="ROLE_CONSEILLER" {% if 'ROLE_CONSEILLER' in utilisateur.roles %}selected{% endif %}>Conseiller</option>
+                                    <option value="ROLE_ADMIN" {% if 'ROLE_ADMIN' in utilisateur.roles %}selected{% endif %}>Administrateur</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            <form method="post" action="{{ path('admin_utilisateur_delete', {'id': utilisateur.id}) }}" onsubmit="return confirm('Supprimer cet utilisateur ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ utilisateur.id) }}">
+                                <button class="btn btn-sm btn-danger"><i class="fa fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

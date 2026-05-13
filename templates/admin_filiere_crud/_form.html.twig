@@ -1,8 +1,10 @@
-<div class="form-container">
+<div class="premium-form p-3">
     {{ form_start(form) }}
-        <div class="mb-3">
-            {{ form_widget(form, {'attr': {'class': 'form-control'}}) }}
+        <div class="mb-4">
+            {{ form_widget(form) }}
         </div>
-        <button class="btn btn-primary w-100 py-2">{{ button_label|default('Enregistrer') }}</button>
+        <button class="btn btn-primary w-100 py-3 shadow-sm fw-bold">
+            <i class="bi bi-check-circle me-2"></i>{{ button_label|default('Enregistrer les modifications') }}
+        </button>
     {{ form_end(form) }}
 </div>

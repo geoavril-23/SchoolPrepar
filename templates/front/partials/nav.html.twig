@@ -7,19 +7,33 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          {# Accueil #}
           <li><a href="{{ path('app_home') }}" class="{{ app.request.get('_route') == 'app_home' ? 'active' : '' }}">Accueil</a></li>
-          
-    
-          
-          {# Filières (Ajout de la classe active dynamique) #}
           <li><a href="{{ path('app_filiere_index') }}" class="{{ app.request.get('_route') == 'app_filiere_index' ? 'active' : '' }}">Filières</a></li>
-          
-          {# Établissements (Ajout de la classe active dynamique) #}
           <li><a href="{{ path('app_etablissement_index') }}" class="{{ app.request.get('_route') == 'app_etablissement_index' ? 'active' : '' }}">Établissements</a></li>
           
-          {# Lien vers l'Admin (Important pour le TP de M. EDOU Dodji) #}
-          <li><a href="{{ path('admin_dashboard') }}" class="text-danger">Admin</a></li>
+          {# Espace réservé selon le rôle #}
+          {% if app.user %}
+            <li><a href="{{ path('user_dashboard') }}" class="text-primary fw-bold">📊 Mon Tableau de bord</a></li>
+          {% endif %}
+
+          {% if is_granted('ROLE_ADMIN') %}
+            <li><a href="{{ path('admin_dashboard') }}" class="text-danger fw-bold">⚙️ Administration</a></li>
+          {% elseif is_granted('ROLE_CONSEILLER') %}
+            <li><a href="{{ path('conseiller_dashboard') }}" class="text-info fw-bold">🎓 Espace Conseiller</a></li>
+          {% endif %}
+
+          <li class="dropdown"><a href="#"><span>Compte</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              {% if app.user %}
+                <li class="dropdown-header">Connecté en tant que :<br><strong>{{ app.user.userIdentifier }}</strong></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a href="{{ path('app_logout') }}" class="text-danger">Déconnexion</a></li>
+              {% else %}
+                <li><a href="{{ path('app_login') }}">Se connecter</a></li>
+                <li><a href="{{ path('app_register') }}">S'inscrire</a></li>
+              {% endif %}
+            </ul>
+          </li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
